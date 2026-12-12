@@ -24,6 +24,30 @@
           "value": "这个问题为次数加一的素数进制展开中非零数位的个数寻求显式上界，要求该界对所有系数模给定素数均非零的分裂首一整系数多项式统一成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty root list accounts for the constant monic polynomial. Repeated roots are represented by repeated list entries. The coefficient check includes both endpoints of the degree range.",
+        "correspondence": {
+          "conclusion": "Every admissible polynomial has at most the prime minus one nonzero digits in the prime base expansion of one more than its degree.",
+          "correspondence": "The frozen English question and the Chinese publication translation both express the universal positive proposition in the Lean target. The corresponding problem may be settled in either direction.",
+          "definitions": "The frozen statement uses integer polynomials, rational linear factorization and the number of nonzero digits of one more than the usual degree.",
+          "hypotheses": "The same prime is used throughout. The polynomial is monic, splits over the rationals, and every coefficient from the constant term through the leading term is indivisible by the prime.",
+          "reviewer": "site-review-Zkw48S8QMHHrfwupaZMZfbrcd52-7WxqLwqEAxTc7c8",
+          "scope": "The target covers the explicit prime minus one follow-up. The existence of an unspecified per-prime finite bound is separately posed in the preceding sentence.",
+          "source_statement": "The final paragraph on printed page nine of the Journal of Integer Sequences article asks first for a finite bound and then explicitly asks whether the prime minus one always works."
+        },
+        "dependencies": "The target imports Mathlib for primes, polynomials, the inclusion from integers into rationals and natural base digits. It states the proposition directly.",
+        "domains": "Primes and coefficient indices are natural numbers. Polynomial coefficients are integers and the factorization is expressed after mapping to the rationals.",
+        "evidence": {
+          "audit_sha256": "2e1f6f9ad65e6dbe71c5e5e1aa9effd8f707fa9e8d73f2f5eb17f1870c87dffd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1010c4a4f743064e8c851bfd72b55051fba49138897449f0cdd0c5ec77424b77"
+        },
+        "nonvacuity": "For every prime the constant one and the polynomial x minus one meet all hypotheses. The prime two with constant one gives a one-digit example at the prescribed bound.",
+        "preparer": "site-publication-39c2c38d061ac2fc91d6d70907dbf79821db2dc3",
+        "reviewer": "site-review-Zkw48S8QMHHrfwupaZMZfbrcd52-7WxqLwqEAxTc7c8",
+        "source_sha256": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1",
+        "target_digest": "3b5cd35d612882165cdb7015c75888d2134e381ab416d1237b91ed83358755b4"
+      },
       "source": {
         "authors": [
           "Lajos Hajdu",
@@ -36,7 +60,7 @@
         "revision": "39c2c38d061ac2fc91d6d70907dbf79821db2dc3",
         "sha256": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b5cd35d612882165cdb7015c75888d2134e381ab416d1237b91ed83358755b4"
     }
   }

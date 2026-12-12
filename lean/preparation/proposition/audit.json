@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Primality excludes zero, one, and composite bases, so the base is always at least two.",
+      "clause": "prime-and-polynomial",
+      "conclusion": "Each polynomial meeting the antecedents is subject to the bound determined by the chosen prime.",
+      "definitions": "The natural prime predicate fixes both the modulus for coefficients and the base for the digit expansion.",
+      "dependencies": "The domains use the natural prime predicate and the integer polynomial type supplied by Mathlib.",
+      "hypotheses": "Primality and the subsequent polynomial conditions are antecedents of the uniform statement.",
+      "nonvacuity": "The constant polynomial one provides an admissible polynomial for every prime.",
+      "quantifiers": "Every natural prime is chosen first, and for that same prime the question ranges over every integer polynomial.",
+      "scope_and_credit": "The premise of the first question on page nine carries into the separately worded prime minus one follow-up.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition permits degree zero, in which the constant one is the monic polynomial.",
+      "clause": "integer-monic-degree",
+      "conclusion": "The natural degree in the index bound and digit argument is the degree of this same monic polynomial.",
+      "definitions": "The displayed sum describes the coefficient expansion of the polynomial and identifies its highest degree as d.",
+      "dependencies": "The polynomial coefficient, monicity and natural degree operations used by the target are standard Mathlib operations.",
+      "hypotheses": "Monicity forces the leading coefficient to be one and makes the polynomial nonzero over the integers.",
+      "nonvacuity": "The polynomial x minus one is monic of positive degree and its two coefficients meet the divisibility condition for every prime.",
+      "quantifiers": "The monicity condition applies to the same arbitrary integer polynomial in the prime quantified statement.",
+      "scope_and_credit": "Page nine expressly requires a monic member of the integer polynomial ring and uses its degree in the conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lists retain root multiplicities, and the empty list gives the constant product one.",
+      "clause": "rational-linear-factors",
+      "conclusion": "The digit bound is required whenever such a factorization and the other hypotheses are present.",
+      "definitions": "Mapping the coefficients to the rationals gives the product of the monic linear factors indexed by the root list.",
+      "dependencies": "The integer inclusion into the rationals and the polynomial map and product specify the factorization directly in Mathlib.",
+      "hypotheses": "The full polynomial must equal the product, so each irreducible factor has degree one over the rationals.",
+      "nonvacuity": "The polynomial x minus one has the single rational root one and satisfies the factorization requirement.",
+      "quantifiers": "A finite list of rational roots is allowed as a separate witness for each monic integer polynomial.",
+      "scope_and_credit": "The phrase only rational roots on page nine means splitting over the rationals, as expressed by the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant and leading coefficients are checked, and coefficients above the degree are outside the range.",
+      "clause": "coefficient-nondivisibility",
+      "conclusion": "The conclusion requires the upper bound only for polynomials whose entire in-range coefficient list passes this condition.",
+      "definitions": "The coefficient at the index is an integer and the same prime is cast to the integers before divisibility is tested.",
+      "dependencies": "The range uses the natural degree and natural index, and the divisibility predicate operates in the integers.",
+      "hypotheses": "The hypothesis excludes vanishing residues for all coefficients in the stated range, including internal zero coefficients.",
+      "nonvacuity": "The coefficients of x minus one are minus one and one, which are indivisible by any prime.",
+      "quantifiers": "The universal coefficient index is natural and runs from zero through the degree for each chosen polynomial.",
+      "scope_and_credit": "The coefficient condition reproduces the requirement on page nine that no coefficient of the polynomial be divisible by the prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the expansion is that of one, and primality ensures that natural subtraction gives the usual positive bound.",
+      "clause": "prime-minus-one-digit-bound",
+      "conclusion": "The comparison is inclusive and fixes the bound to the prime minus one for each prime.",
+      "definitions": "The natural digit list represents one more than the degree in the chosen prime base, and filtering removes precisely zero digits.",
+      "dependencies": "The natural digit and list operations suffice, and reading the digit list in either order gives the same count.",
+      "hypotheses": "The count is assessed after primality, monicity, rational splitting and coefficient nondivisibility have been assumed.",
+      "nonvacuity": "For the constant one the count equals one, and at the prime two this attains the stated bound.",
+      "quantifiers": "The digit inequality is the consequent for every prime and every polynomial meeting all antecedents.",
+      "scope_and_credit": "The second interrogative sentence on page nine prescribes the prime minus one and is separately testable from the finite bound question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1010c4a4f743064e8c851bfd72b55051fba49138897449f0cdd0c5ec77424b77",
+  "repository": "lean4human/L4H-20261212-041303-6DD4-PrimeMinusOneDigitBoundForSplitMonicIntegerPolynomials",
+  "reviewer_operation": "site-review-Zkw48S8QMHHrfwupaZMZfbrcd52-7WxqLwqEAxTc7c8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The separately worded follow-up on printed page nine and the immediately preceding sentence together supply the full quantified claim. The frozen manuscript and both publication languages specify the same prime, polynomial domain, monicity, rational splitting, coefficient condition, degree argument and inclusive bound. The earlier Mathematika article is identified by reference seven and its bibliographic record. The wording and attribution used for this review are traceable to the printed Journal of Integer Sequences article.",
+  "source_digest": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1",
+  "target_id": "proposition"
+}

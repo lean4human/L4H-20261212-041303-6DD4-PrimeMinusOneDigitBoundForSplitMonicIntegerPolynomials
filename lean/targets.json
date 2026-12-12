@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-041303-6DD4-PrimeMinusOneDigitBoundForSplitMonicIntegerPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p$, does every polynomial $f$ satisfying the assumptions below have at most $p-1$ nonzero digits in the base-$p$ expansion of $\\deg(f)+1$?",
+          "title": "The prime minus one digit bound for split monic integer polynomials",
+          "value": "The question asks for an explicit bound on the number of nonzero digits in one more than the degree, uniform over all split monic integer polynomials with coefficients nonzero modulo the given prime."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$，任意满足下列假设的多项式 $f$，其 $\\deg(f)+1$ 的 $p$ 进制展开是否都至多有 $p-1$ 个非零数位？",
+          "title": "分裂首一整系数多项式次数加一的非零数位上界",
+          "value": "这个问题为次数加一的素数进制展开中非零数位的个数寻求显式上界，要求该界对所有系数模给定素数均非零的分裂首一整系数多项式统一成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lajos Hajdu",
+          "Robert Tijdeman",
+          "Nóra Varga"
+        ],
+        "locator": "Section 3, final paragraph of printed page 9, the follow-up question asking whether the constant can always be taken to be the prime minus one. The paragraph attributes the questions to Hajdu and coauthors, reference 7.",
+        "path": "README.md",
+        "prior_credit": "Bosma and coauthors attribute the question to Lajos Hajdu, Robert Tijdeman, and Nóra Varga. Section 3 credits Fine’s binomial result for the prime two and Theorem 10 of Hajdu and coauthors for the prime three. Bosma and coauthors verify the bound for the prime five.",
+        "revision": "39c2c38d061ac2fc91d6d70907dbf79821db2dc3",
+        "sha256": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1"
+      },
+      "state": "preparing",
+      "target_digest": "3b5cd35d612882165cdb7015c75888d2134e381ab416d1237b91ed83358755b4"
+    }
+  }
 }

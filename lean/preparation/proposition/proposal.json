@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p$, does every polynomial $f$ satisfying the assumptions below",
+      "id": "prime-and-polynomial",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p →\n    ∀ f : Polynomial ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomial $f(x)=\\sum_{k=0}^{d} a_k x^k\\in\\mathbb{Z}[x]$ is monic of degree $d\\ge 0$",
+      "id": "integer-monic-degree",
+      "lean_fragment": "∀ f : Polynomial ℤ,\n      f.Monic →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and splits into linear factors over $\\mathbb{Q}$, with repeated roots allowed.",
+      "id": "rational-linear-factors",
+      "lean_fragment": "(∃ roots : List ℚ,\n        f.map (Int.castRingHom ℚ) =\n          (roots.map fun r => (Polynomial.X : Polynomial ℚ) - Polynomial.C r).prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k$ with $0\\le k\\le d$, assume $p\\nmid a_k$.",
+      "id": "coefficient-nondivisibility",
+      "lean_fragment": "(∀ k : ℕ, k ≤ f.natDegree → ¬ ((p : ℤ) ∣ f.coeff k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have at most $p-1$ nonzero digits in the base-$p$ expansion of $\\deg(f)+1$?",
+      "id": "prime-minus-one-digit-bound",
+      "lean_fragment": "((Nat.digits p (f.natDegree + 1)).filter fun digit => digit != 0).length ≤ p - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-39c2c38d061ac2fc91d6d70907dbf79821db2dc3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether the prime minus one uniformly bounds the number of nonzero digits of one more than the degree, for every prime and every admissible polynomial.",
+      "credit": "Bosma and coauthors attribute the question to Lajos Hajdu, Robert Tijdeman, and Nóra Varga. Their article cites Fine for the prime two, Hajdu and coauthors for the prime three, and reports a Walnut verification for the prime five.",
+      "motivation": "Reduction modulo a prime turns coefficient nondivisibility into the condition that every coefficient has a nonzero residue. The question asks how this condition restricts the digits of one more than the degree.",
+      "statement": "For every prime $p$, does every polynomial $f$ satisfying the assumptions below have at most $p-1$ nonzero digits in the base-$p$ expansion of $\\deg(f)+1$?",
+      "title": "The prime minus one digit bound for split monic integer polynomials"
+    },
+    "zh": {
+      "contribution": "冻结命题询问，对每个素数和每个符合假设的多项式，次数加一在该素数进制下的非零数位个数是否都以素数减一为上界。",
+      "credit": "Bosma 等人的期刊论文将提问归于 Lajos Hajdu、Robert Tijdeman 和 Nóra Varga。论文引用 Fine 的结果处理素数二，引用 Hajdu 等人的定理处理素数三，并报告了素数五的 Walnut 验证。",
+      "motivation": "对素数取模后，系数不被该素数整除等价于各系数的余数都非零。问题询问这个条件如何限制多项式次数加一的数位。",
+      "statement": "对每个素数 $p$，任意满足下列假设的多项式 $f$，其 $\\deg(f)+1$ 的 $p$ 进制展开是否都至多有 $p-1$ 个非零数位？",
+      "title": "分裂首一整系数多项式次数加一的非零数位上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-041303-6DD4-PrimeMinusOneDigitBoundForSplitMonicIntegerPolynomials",
+  "review_scope": {
+    "boundary_cases": "The empty root list accounts for the constant monic polynomial. Repeated roots are represented by repeated list entries. The coefficient check includes both endpoints of the degree range.",
+    "correspondence": {
+      "conclusion": "Every admissible polynomial has at most the prime minus one nonzero digits in the prime base expansion of one more than its degree.",
+      "correspondence": "The frozen English question and the Chinese publication translation both express the universal positive proposition in the Lean target. The corresponding problem may be settled in either direction.",
+      "definitions": "The frozen statement uses integer polynomials, rational linear factorization and the number of nonzero digits of one more than the usual degree.",
+      "hypotheses": "The same prime is used throughout. The polynomial is monic, splits over the rationals, and every coefficient from the constant term through the leading term is indivisible by the prime.",
+      "reviewer": "site-review-Zkw48S8QMHHrfwupaZMZfbrcd52-7WxqLwqEAxTc7c8",
+      "scope": "The target covers the explicit prime minus one follow-up. The existence of an unspecified per-prime finite bound is separately posed in the preceding sentence.",
+      "source_statement": "The final paragraph on printed page nine of the Journal of Integer Sequences article asks first for a finite bound and then explicitly asks whether the prime minus one always works."
+    },
+    "dependencies": "The target imports Mathlib for primes, polynomials, the inclusion from integers into rationals and natural base digits. It states the proposition directly.",
+    "domains": "Primes and coefficient indices are natural numbers. Polynomial coefficients are integers and the factorization is expressed after mapping to the rationals.",
+    "nonvacuity": "For every prime the constant one and the polynomial x minus one meet all hypotheses. The prime two with constant one gives a one-digit example at the prescribed bound.",
+    "preparer": "site-publication-39c2c38d061ac2fc91d6d70907dbf79821db2dc3",
+    "reviewer": "site-review-Zkw48S8QMHHrfwupaZMZfbrcd52-7WxqLwqEAxTc7c8",
+    "source_sha256": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1",
+    "target_digest": "3b5cd35d612882165cdb7015c75888d2134e381ab416d1237b91ed83358755b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lajos Hajdu",
+      "Robert Tijdeman",
+      "Nóra Varga"
+    ],
+    "locator": "Section 3, final paragraph of printed page 9, the follow-up question asking whether the constant can always be taken to be the prime minus one. The paragraph attributes the questions to Hajdu and coauthors, reference 7.",
+    "path": "README.md",
+    "prior_credit": "Bosma and coauthors attribute the question to Lajos Hajdu, Robert Tijdeman, and Nóra Varga. Section 3 credits Fine’s binomial result for the prime two and Theorem 10 of Hajdu and coauthors for the prime three. Bosma and coauthors verify the bound for the prime five.",
+    "revision": "39c2c38d061ac2fc91d6d70907dbf79821db2dc3",
+    "sha256": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1"
+  },
+  "source_digest": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1",
+  "sources": {
+    "README.md": {
+      "sha256": "cb330e61d7e1b95582938d6e1c4b519edbf3822158e45ca11b411e776c543dc1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p →\n    ∀ f : Polynomial ℤ,\n      f.Monic →\n      (∃ roots : List ℚ,\n        f.map (Int.castRingHom ℚ) =\n          (roots.map fun r => (Polynomial.X : Polynomial ℚ) - Polynomial.C r).prod) →\n      (∀ k : ℕ, k ≤ f.natDegree → ¬ ((p : ℤ) ∣ f.coeff k)) →\n      ((Nat.digits p (f.natDegree + 1)).filter fun digit => digit != 0).length ≤ p - 1\n",
+    "state": "preparing",
+    "target_digest": "3b5cd35d612882165cdb7015c75888d2134e381ab416d1237b91ed83358755b4"
+  },
+  "target_id": "proposition"
+}
